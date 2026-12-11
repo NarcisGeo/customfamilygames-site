@@ -1,0 +1,317 @@
+/* ==========================================================
+   Custom Family Games – site script
+   Contact details live in config.js (not here).
+   Texts can be edited in the RO / EN dictionary below.
+   ========================================================== */
+var CONFIG = window.CONFIG || {};   // edit your details in config.js
+
+var T = {
+  ro: {
+    nav_home: 'Acasă', nav_games: 'Jocuri', nav_about: 'Despre noi',
+    title_home: 'Custom Family Games – Jocuri uriașe din lemn de închiriat',
+    title_games: 'Jocuri – Custom Family Games',
+    title_about: 'Despre noi – Custom Family Games',
+
+    hero_title: 'Jocuri uriașe din lemn, pentru evenimente de neuitat',
+    hero_text: 'Închiriem jocuri uriașe din lemn pentru petreceri de familie, evenimente corporate, festivaluri și team-building-uri.',
+    btn_games: 'Vezi jocurile', btn_quote: 'Cere o ofertă',
+
+    ev_eyebrow: 'Pentru orice ocazie', ev_title: 'Unde se joacă la noi', ev_lead: 'Jocurile noastre se potrivesc oricărui tip de eveniment, în interior sau în aer liber.',
+    ev1_t: 'Evenimente de familie', ev1_d: 'Zile de naștere, botezuri, nunți și petreceri în curte – jocuri care adună toate generațiile.',
+    ev2_t: 'Corporate', ev2_d: 'Zile de companie, lansări și petreceri de echipă, cu o activitate care rupe gheața.',
+    ev3_t: 'Festivaluri', ev3_d: 'Atracții în aer liber care strâng lume și țin oamenii la joacă ore în șir.',
+    ev4_t: 'Team-building', ev4_d: 'Competiție prietenoasă și colaborare între colegi, într-un cadru relaxat.',
+
+    why_eyebrow: 'De ce jocurile noastre', why_title: 'Simple, solide, spectaculoase',
+    why1_t: 'Lemn adevărat', why1_d: 'Jocuri cu aspect cald și natural, care se potrivesc în orice decor.',
+    why2_t: 'Pentru toate vârstele', why2_d: 'Reguli simple, ușor de înțeles încă de la prima rundă.',
+    why3_t: 'Se văd de departe', why3_d: 'Dimensiunea uriașă atrage privirile și creează amintiri (și poze).',
+
+    feat_eyebrow: 'Jocurile noastre', feat_title: 'Câteva dintre jocurile noastre', btn_all_games: 'Toate jocurile',
+
+    cta_title: 'Plănuiești un eveniment?', cta_text: 'Spune-ne data și tipul evenimentului, iar noi te ajutăm să alegi jocurile potrivite.',
+
+    games_head_title: 'Jocurile noastre', games_head_text: 'Toate jocurile sunt din lemn și pot fi închiriate pentru evenimentul tău.',
+    photo_soon: 'Poză în curând', ask_quote: 'Cere o ofertă',
+    g_cornhole_name: 'Cornhole', g_cornhole_desc: 'Varianta uriașă a clasicului joc de aruncat săculeți: două echipe, două platforme din lemn și multe încercări de a nimeri gaura. Simplu de învățat, greu de lăsat din mână.',
+    g_shuffle_name: 'Shuffleboard', g_shuffle_desc: 'Jocul de împins discuri pe o pistă din lemn, la scară mare. Precizie, strategie și multe rânduri de râs între prieteni, colegi sau familie.',
+
+    about_head_title: 'Despre noi', about_head_text: 'Oameni care cred că distracția se joacă împreună.',
+    about_eyebrow: 'Cine suntem', about_title: 'Custom Family Games',
+    about_p1: 'Creăm și închiriem jocuri uriașe din lemn pentru petreceri de familie, evenimente corporate, festivaluri și team-building-uri.',
+    about_p2: 'Ne dorim ca oamenii să lase telefoanele deoparte și să se joace împreună: simplu, în aer liber și cu mult râs.',
+    about_photo: 'Poză cu echipa',
+    val1_t: 'Meșteșug', val1_d: 'Fiecare joc este gândit și lucrat cu atenție la detalii.',
+    val2_t: 'Distracție pentru toți', val2_d: 'De la copii la bunici, toată lumea poate intra în joc.',
+    val3_t: 'Ușor de organizat', val3_d: 'Ne spui ce eveniment ai, iar noi te ajutăm să alegi jocurile.',
+
+    contact_title: 'Contact', contact_text: 'Scrie-ne sau sună-ne pentru disponibilitate și ofertă.',
+    c_email: 'Email', c_phone: 'Telefon', c_loc: 'Locație', c_fb: 'Facebook', c_ig: 'Instagram',
+    c_none: 'Datele de contact vor fi adăugate în curând.',
+    how_eyebrow: 'Cum funcționează', how_title: 'Închiriezi în 4 pași',
+    how1_t: 'Ne spui despre eveniment', how1_d: 'Data, locul și tipul evenimentului, plus jocurile care te interesează.',
+    how2_t: 'Confirmăm', how2_d: 'Verificăm disponibilitatea și îți trimitem oferta.',
+    how3_t: 'Stabilim predarea', how3_d: 'Ne înțelegem asupra livrării sau ridicării jocurilor.',
+    how4_t: 'Te distrezi', how4_d: 'Tu te bucuri de eveniment, iar noi ne ocupăm de restul.',
+    del_area: 'Zonă de livrare', price_from: 'Prețuri de la',
+    gal_eyebrow: 'Din evenimente', gal_title: 'Momente de la evenimentele noastre',
+    spec_players: 'Jucători', spec_age: 'Vârstă', spec_size: 'Dimensiuni', spec_setup: 'Timp de montaj',
+    call_now: 'Sună acum', whatsapp: 'Scrie pe WhatsApp',
+    footer_tag: 'Jocuri uriașe din lemn de închiriat'
+  },
+  en: {
+    nav_home: 'Home', nav_games: 'Games', nav_about: 'About us',
+    title_home: 'Custom Family Games – Giant wooden games for rent',
+    title_games: 'Games – Custom Family Games',
+    title_about: 'About us – Custom Family Games',
+
+    hero_title: 'Giant wooden games for unforgettable events',
+    hero_text: 'Giant wooden games for rent – for family parties, corporate events, festivals and team-buildings.',
+    btn_games: 'See the games', btn_quote: 'Request a quote',
+
+    ev_eyebrow: 'For every occasion', ev_title: 'Where our games shine', ev_lead: 'Our games fit any kind of event, indoors or outdoors.',
+    ev1_t: 'Family events', ev1_d: 'Birthdays, christenings, weddings and backyard parties – games that bring every generation together.',
+    ev2_t: 'Corporate', ev2_d: 'Company days, launches and team parties, with an activity that breaks the ice.',
+    ev3_t: 'Festivals', ev3_d: 'Outdoor attractions that draw a crowd and keep people playing for hours.',
+    ev4_t: 'Team-building', ev4_d: 'Friendly competition and teamwork between colleagues in a relaxed setting.',
+
+    why_eyebrow: 'Why our games', why_title: 'Simple, sturdy, spectacular',
+    why1_t: 'Real wood', why1_d: 'Games with a warm, natural look that fits any setting.',
+    why2_t: 'For all ages', why2_d: 'Simple rules anyone can pick up from the first round.',
+    why3_t: 'Seen from afar', why3_d: 'The giant size turns heads and makes memories (and photos).',
+
+    feat_eyebrow: 'Our games', feat_title: 'A few of our games', btn_all_games: 'All games',
+
+    cta_title: 'Planning an event?', cta_text: 'Tell us the date and type of event and we will help you pick the right games.',
+
+    games_head_title: 'Our games', games_head_text: 'All our games are made of wood and available for rent for your event.',
+    photo_soon: 'Photo coming soon', ask_quote: 'Request a quote',
+    g_cornhole_name: 'Cornhole', g_cornhole_desc: 'The giant take on the classic bean-bag toss: two teams, two wooden boards and plenty of tries to sink the bag. Easy to learn, hard to put down.',
+    g_shuffle_name: 'Shuffleboard', g_shuffle_desc: 'Sliding pucks down a wooden lane, at a giant scale. Precision, strategy and plenty of laughs between friends, colleagues or family.',
+
+    about_head_title: 'About us', about_head_text: 'People who believe fun is best played together.',
+    about_eyebrow: 'Who we are', about_title: 'Custom Family Games',
+    about_p1: 'We create and rent giant wooden games for family parties, corporate events, festivals and team-buildings.',
+    about_p2: 'We want people to put their phones down and play together: simple, outdoors and full of laughter.',
+    about_photo: 'Team photo',
+    val1_t: 'Craftsmanship', val1_d: 'Every game is designed and built with attention to detail.',
+    val2_t: 'Fun for everyone', val2_d: 'From kids to grandparents, everybody can join in.',
+    val3_t: 'Easy to organise', val3_d: 'Tell us about your event and we will help you choose the games.',
+
+    contact_title: 'Contact', contact_text: 'Write or call us for availability and a quote.',
+    c_email: 'Email', c_phone: 'Phone', c_loc: 'Location', c_fb: 'Facebook', c_ig: 'Instagram',
+    c_none: 'Contact details will be added soon.',
+    how_eyebrow: 'How it works', how_title: 'Rent in 4 steps',
+    how1_t: 'Tell us about your event', how1_d: 'The date, place and type of event, plus the games you are interested in.',
+    how2_t: 'We confirm', how2_d: 'We check availability and send you a quote.',
+    how3_t: 'We arrange the handover', how3_d: 'We agree on delivery or pick-up of the games.',
+    how4_t: 'You enjoy the event', how4_d: 'You enjoy the event and we take care of the rest.',
+    del_area: 'Delivery area', price_from: 'Prices from',
+    gal_eyebrow: 'From our events', gal_title: 'Moments from our events',
+    spec_players: 'Players', spec_age: 'Age', spec_size: 'Size', spec_setup: 'Setup time',
+    call_now: 'Call now', whatsapp: 'Message on WhatsApp',
+    footer_tag: 'Giant wooden games for rent'
+  }
+};
+
+/* game names + descriptions live in games-data.js */
+if (window.GAMES_T) {
+  ['ro', 'en'].forEach(function (l) { for (var k in GAMES_T[l]) T[l][k] = GAMES_T[l][k]; });
+}
+
+(function () {
+  var page = document.body.getAttribute('data-page') || 'home';
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+
+  function applyLang(lang) {
+    var d = T[lang] || T.ro;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-i18n');
+      if (d[key] !== undefined) nodes[i].textContent = d[key];
+    }
+    var alts = document.querySelectorAll('[data-i18n-alt]');
+    for (var j = 0; j < alts.length; j++) {
+      var ak = alts[j].getAttribute('data-i18n-alt');
+      if (d[ak] !== undefined) alts[j].setAttribute('alt', d[ak]);
+    }
+    var ar = document.querySelectorAll('[data-i18n-aria]');
+    for (var k = 0; k < ar.length; k++) {
+      var avk = ar[k].getAttribute('data-i18n-aria');
+      if (d[avk] !== undefined) { ar[k].setAttribute('aria-label', d[avk]); ar[k].setAttribute('title', d[avk]); }
+    }
+    document.documentElement.lang = lang;
+    document.title = d['title_' + page] || document.title;
+    var btn = document.getElementById('langBtn');
+    if (btn) btn.textContent = lang === 'ro' ? 'EN' : 'RO';
+    store('cfg-lang', lang);
+    currentLang = lang;
+  }
+
+  var currentLang = store('cfg-lang') || ((navigator.language || 'ro').toLowerCase().indexOf('ro') === 0 ? 'ro' : (store('cfg-lang') || 'ro'));
+  if (currentLang !== 'ro' && currentLang !== 'en') currentLang = 'ro';
+
+  /* active menu link */
+  var links = document.querySelectorAll('nav a.link');
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute('data-page') === page) links[i].classList.add('active');
+  }
+
+  /* language button */
+  var langBtn = document.getElementById('langBtn');
+  if (langBtn) langBtn.addEventListener('click', function () { applyLang(currentLang === 'ro' ? 'en' : 'ro'); });
+
+  /* mobile menu */
+  var burger = document.querySelector('.burger');
+  var menu = document.getElementById('menu');
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.classList.remove('open'); });
+  }
+
+  /* contact details */
+  var anyContact = false;
+  var map = { email: ['mailto:', 'c-email'], phone: ['tel:', 'c-phone'], location: ['', 'c-loc'], facebook: ['', 'c-fb'], instagram: ['', 'c-ig'] };
+  Object.keys(map).forEach(function (k) {
+    var val = CONFIG[k];
+    var li = document.getElementById(map[k][1]);
+    if (!li || !val) return;
+    var span = li.querySelector('.val');
+    if (map[k][0] || /^https?:/.test(val)) {
+      var a = document.createElement('a');
+      a.href = map[k][0] ? map[k][0] + val.replace(/\s+/g, '') : val;
+      a.textContent = val.replace(/^https?:\/\/(www\.)?/, '');
+      if (!map[k][0]) { a.target = '_blank'; a.rel = 'noopener'; }
+      span.appendChild(a);
+    } else {
+      span.textContent = val;
+    }
+    li.hidden = false;
+    anyContact = true;
+  });
+  var none = document.getElementById('c-none');
+  if (none) none.hidden = anyContact;
+
+  /* quote buttons -> mailto when an email is configured */
+  if (CONFIG.email) {
+    var qs = document.querySelectorAll('.quote-btn');
+    for (var q = 0; q < qs.length; q++) qs[q].href = 'mailto:' + CONFIG.email;
+  }
+
+  /* footer year */
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  /* delivery area / price info (how-it-works section) */
+  var info = document.getElementById('howInfo');
+  if (info) {
+    var shown = false;
+    [['i-area', CONFIG.deliveryArea], ['i-price', CONFIG.priceFrom]].forEach(function (p) {
+      var el = document.getElementById(p[0]);
+      if (!el || !p[1]) return;
+      el.querySelector('.v').textContent = p[1];
+      el.hidden = false; shown = true;
+    });
+    info.hidden = !shown;
+  }
+
+  /* game details: hide the empty ones, hide the whole list if all empty */
+  var specLists = document.querySelectorAll('.specs');
+  for (var s1 = 0; s1 < specLists.length; s1++) {
+    var rows = specLists[s1].querySelectorAll('.sp'), any = false;
+    for (var r = 0; r < rows.length; r++) {
+      var has = rows[r].querySelector('dd').textContent.trim() !== '';
+      rows[r].hidden = !has; if (has) any = true;
+    }
+    specLists[s1].hidden = !any;
+  }
+
+  /* footer contact */
+  var fc = document.getElementById('f-contact');
+  if (fc) {
+    if (CONFIG.phone) { var fa = document.createElement('a'); fa.href = 'tel:' + CONFIG.phone.replace(/\s+/g, ''); fa.textContent = CONFIG.phone; fc.appendChild(fa); }
+    if (CONFIG.email) { var fe = document.createElement('a'); fe.href = 'mailto:' + CONFIG.email; fe.textContent = CONFIG.email; if (fc.firstChild) fc.appendChild(document.createTextNode(' · ')); fc.appendChild(fe); }
+    fc.hidden = !fc.firstChild;
+  }
+
+  /* floating call / WhatsApp buttons (only when configured) */
+  if (CONFIG.phone || CONFIG.whatsapp) {
+    var fl = document.createElement('div'); fl.className = 'float';
+    if (CONFIG.whatsapp) {
+      var w = document.createElement('a'); w.className = 'f-wa'; w.target = '_blank'; w.rel = 'noopener';
+      w.href = 'https://wa.me/' + CONFIG.whatsapp.replace(/\D+/g, ''); w.textContent = '\uD83D\uDCAC';
+      w.setAttribute('data-i18n-aria', 'whatsapp'); fl.appendChild(w);
+    }
+    if (CONFIG.phone) {
+      var c = document.createElement('a'); c.className = 'f-call';
+      c.href = 'tel:' + CONFIG.phone.replace(/\s+/g, ''); c.textContent = '\uD83D\uDCDE';
+      c.setAttribute('data-i18n-aria', 'call_now'); fl.appendChild(c);
+    }
+    document.body.appendChild(fl);
+  }
+
+  applyLang(currentLang);
+
+  /* optional hero video: only on the home page, wide screens, no data-saver / reduced motion */
+  (function () {
+    var h = document.querySelector('.hero.grain');
+    if (!h || !document.getElementById('heroVideoOk')) return;
+    var c = navigator.connection || {};
+    if (window.innerWidth < 760 || c.saveData || /2g/.test(c.effectiveType || '')) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var v = document.createElement('video');
+    v.className = 'hero-video'; v.muted = true; v.loop = true; v.autoplay = true;
+    v.playsInline = true; v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
+    v.poster = 'video/hero-poster.jpg';
+    v.oncanplay = function () { h.classList.add('has-video'); var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    v.onerror = function () { v.remove(); };
+    v.src = 'video/hero.mp4';
+    h.insertBefore(v, h.firstChild);
+  })();
+
+  /* hero photo: used automatically when images/hero.jpg exists */
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    var hi = new Image();
+    hi.onload = function () { hero.classList.add('has-photo'); };
+    hi.src = 'images/hero.jpg';
+  }
+
+  /* gallery: shows images/gallery-1.jpg ... gallery-12.jpg automatically */
+  var galSec = document.getElementById('gallery'), galGrid = document.getElementById('galleryGrid');
+  if (galSec && galGrid) {
+    var MAXG = 12, done = 0, ok = [];
+    var finish = function () {
+      if (++done < MAXG) return;
+      ok.sort(function (a, b) { return a - b; });
+      ok.forEach(function (n) {
+        var box = document.createElement('div'); box.className = 'gitem';
+        var im = document.createElement('img');
+        im.src = 'images/gallery-' + n + '.jpg'; im.alt = 'Custom Family Games'; im.loading = 'lazy';
+        box.appendChild(im); galGrid.appendChild(box);
+      });
+      if (ok.length) galSec.hidden = false;
+    };
+    for (var g = 1; g <= MAXG; g++) (function (n) {
+      var t = new Image();
+      t.onload = function () { ok.push(n); finish(); };
+      t.onerror = finish;
+      t.src = 'images/gallery-' + n + '.jpg';
+    })(g);
+  }
+
+  /* scroll reveal */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
