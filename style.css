@@ -189,3 +189,12 @@ footer .row a{color:var(--oak-light)}
 @media (min-width:900px){#povestiStrip,#postList{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #povestiStrip{display:flex;flex-wrap:wrap;justify-content:center}
 #povestiStrip>*{flex:0 1 340px}
+
+/* ---- v8: legal pages ---- */
+.legal{max-width:780px}
+.legal h2{font-size:1.35rem;margin:2rem 0 .6rem}
+.legal p,.legal li{color:#4a3726;margin-bottom:.7rem}
+.legal ul{padding-left:1.3rem}
+.legal a{color:var(--accent-dark)}
+html[lang=en] .legal [data-lang=ro],html:not([lang=en]) .legal [data-lang=en]{display:none}
+footer .legal-links{font-size:.85rem;opacity:.75}

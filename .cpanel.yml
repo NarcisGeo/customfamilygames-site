@@ -2,4 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/customfa/public_html/
-    - /bin/cp -R index.html games.html about.html povesti.html posts-data.js posts.js style.css script.js lightbox.js config.js games-data.js images video $DEPLOYPATH
+    - /bin/cp -R index.html games.html about.html povesti.html posts-data.js posts.js termeni.html confidentialitate.html style.css script.js lightbox.js config.js games-data.js images video $DEPLOYPATH
