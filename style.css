@@ -169,3 +169,23 @@ footer .row a{color:var(--oak-light)}
 /* about page: logo in the photo frame */
 .photo.about-logo{background:linear-gradient(160deg,#4a2f1a,#2b1d12);display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:2rem}
 .photo.about-logo img{width:100%;height:100%;max-width:420px;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+
+/* ---- v7: Povești de la evenimente ---- */
+.pcard{display:flex;flex-direction:column}
+.pcard img{object-fit:cover}
+.pdate{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent-dark);font-weight:700;margin-bottom:.3rem}
+.pmore{margin-top:auto;padding-top:.8rem;font-weight:700;color:var(--accent-dark)}
+.post{max-width:760px;margin:0 auto}
+.pback{display:inline-block;margin-bottom:1.6rem;font-weight:600;text-decoration:none;color:var(--accent-dark)}
+.pback:hover{text-decoration:underline}
+.ptitle{font-size:clamp(1.9rem,4.2vw,2.8rem);margin-bottom:1.6rem}
+.pcover{margin-bottom:1.8rem}
+.pbody p{margin-bottom:1.1rem;font-size:1.06rem}
+.psub{font-size:1.4rem;margin:2.2rem 0 .9rem}
+.pthumbs{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.pgames a{background:var(--oak-light);color:var(--walnut);border-radius:999px;font-size:.9rem;padding:.35rem .95rem;font-weight:600;text-decoration:none}
+.pgames a:hover{background:var(--accent);color:#fff}
+#povestiStrip,#postList{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+@media (min-width:900px){#povestiStrip,#postList{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#povestiStrip{display:flex;flex-wrap:wrap;justify-content:center}
+#povestiStrip>*{flex:0 1 340px}

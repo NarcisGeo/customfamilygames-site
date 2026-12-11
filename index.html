@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="home">
@@ -113,6 +113,15 @@
     </div>
   </section>
 
+  <section id="povesti" hidden>
+    <div class="container center">
+      <p class="eyebrow reveal" data-i18n="pov_eyebrow">Din jurnalul nostru</p>
+      <h2 class="title reveal" data-i18n="pov_title">Povești de la evenimente</h2>
+      <div class="grid g3" id="povestiStrip" style="margin:2rem auto 2.4rem;text-align:left"></div>
+      <a class="btn btn-primary reveal" href="povesti.html" data-i18n="btn_all_povesti">Toate poveștile</a>
+    </div>
+  </section>
+
   <section class="cta grain">
     <div class="container reveal">
       <h2 data-i18n="cta_title">Plănuiești un eveniment?</h2>
@@ -125,13 +134,15 @@
 <footer class="grain">
   <div class="container">
     <strong>Custom Family Games</strong> · <span data-i18n="footer_tag">Jocuri uriașe din lemn de închiriat</span>
-    <div class="row"><span>customfamilygames.ro</span><span id="f-contact"></span><span>© <span id="year">2026</span></span></div>
+    <div class="row"><a href="povesti.html" data-i18n="nav_povesti">Povești de la evenimente</a><span>customfamilygames.ro</span><span id="f-contact"></span><span>© <span id="year">2026</span></span></div>
   </div>
 </footer>
 
-<script src="config.js?v=6"></script>
-<script src="games-data.js?v=6"></script>
-<script src="script.js?v=6"></script>
-<script src="lightbox.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="games-data.js?v=7"></script>
+<script src="script.js?v=7"></script>
+<script src="posts-data.js?v=7"></script>
+<script src="posts.js?v=7"></script>
+<script src="lightbox.js?v=7"></script>
 </body>
 </html>

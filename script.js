@@ -57,6 +57,9 @@ var T = {
     gal_eyebrow: 'Din evenimente', gal_title: 'Momente de la evenimentele noastre',
     spec_players: 'Jucători', spec_age: 'Vârstă', spec_size: 'Dimensiuni', spec_setup: 'Timp de montaj',
     call_now: 'Sună acum', whatsapp: 'Scrie pe WhatsApp',
+    nav_povesti: 'Povești de la evenimente', title_povesti: 'Povești de la evenimente – Custom Family Games',
+    pov_eyebrow: 'Din jurnalul nostru', pov_title: 'Povești de la evenimente', btn_all_povesti: 'Toate poveștile',
+    pov_lead: 'Ce s-a jucat, cine a câștigat și ce a plăcut cel mai mult, de la evenimentele unde ajung jocurile noastre.',
     footer_tag: 'Jocuri uriașe din lemn de închiriat'
   },
   en: {
@@ -110,6 +113,9 @@ var T = {
     gal_eyebrow: 'From our events', gal_title: 'Moments from our events',
     spec_players: 'Players', spec_age: 'Age', spec_size: 'Size', spec_setup: 'Setup time',
     call_now: 'Call now', whatsapp: 'Message on WhatsApp',
+    nav_povesti: 'Stories from our events', title_povesti: 'Stories from our events – Custom Family Games',
+    pov_eyebrow: 'From our journal', pov_title: 'Stories from our events', btn_all_povesti: 'All stories',
+    pov_lead: 'What was played, who won and what people loved most, from the events our games go to.',
     footer_tag: 'Giant wooden games for rent'
   }
 };
