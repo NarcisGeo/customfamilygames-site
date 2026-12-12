@@ -298,16 +298,16 @@ if (window.GAMES_T) {
 
   applyLang(currentLang);
 
-  /* optional hero video: only on the home page, wide screens, no data-saver / reduced motion */
+  /* optional hero video: only on the home page, phones included (file is ~1 MB), no data-saver / reduced motion */
   (function () {
     var h = document.querySelector('.hero.grain');
     if (!h || !document.getElementById('heroVideoOk')) return;
     var c = navigator.connection || {};
-    if (window.innerWidth < 760 || c.saveData || /2g/.test(c.effectiveType || '')) return;
+    if (c.saveData || /2g/.test(c.effectiveType || '')) return;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var v = document.createElement('video');
     v.className = 'hero-video'; v.muted = true; v.loop = true; v.autoplay = true;
-    v.playsInline = true; v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
+    v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
     v.poster = 'video/hero-poster.jpg';
     v.oncanplay = function () { h.classList.add('has-video'); var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     v.onerror = function () { v.remove(); };
