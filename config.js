@@ -10,6 +10,6 @@ window.CONFIG = {
   location: 'Timișoara',
   facebook: 'https://www.facebook.com/CustomFamilyGames',
   instagram: 'https://www.instagram.com/customfamilygames',
-  deliveryArea: '',   // e.g. 'Timiș și județele vecine'
+  deliveryArea: 'Timișoara',   // e.g. 'Timiș și județele vecine'
   priceFrom: ''       // e.g. '300 lei / zi'
 };

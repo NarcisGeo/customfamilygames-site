@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cere o ofertă – Custom Family Games</title>
+<meta name="description" content="Cere o ofertă pentru jocuri uriașe din lemn, cu livrare în Timișoara.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Custom Family Games">
+<meta property="og:title" content="Cere o ofertă – Custom Family Games">
+<meta property="og:description" content="Cere o ofertă pentru jocuri uriașe din lemn, cu livrare în Timișoara.">
+<meta property="og:url" content="https://customfamilygames.ro/oferta.html">
+<meta property="og:image" content="https://customfamilygames.ro/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="oferta">
+
+<header class="grain">
+  <div class="container nav">
+    <a class="logo" href="index.html"><img class="logo-img" src="images/logo.png" alt="Custom Family Games" onerror="this.remove()"><span class="logo-text">Custom<span>Family</span>Games</span></a>
+    <nav>
+      <button class="burger" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      <ul id="menu">
+        <li><a class="link" href="index.html" data-page="home" data-i18n="nav_home">Acasă</a></li>
+        <li><a class="link" href="games.html" data-page="games" data-i18n="nav_games">Jocuri</a></li>
+        <li><a class="link" href="povesti.html" data-page="povesti" data-i18n="nav_povesti">Povești de la evenimente</a></li>
+        <li><a class="link" href="about.html" data-page="about" data-i18n="nav_about">Despre noi</a></li>
+        <li><button class="lang" id="langBtn" type="button" aria-label="Language">EN</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head grain">
+    <div class="container">
+      <h1 data-i18n="q_title">Cere o ofertă</h1>
+      <p data-i18n="q_text">Completează formularul și îți răspundem cât mai repede cu disponibilitatea și oferta. Livrăm în Timișoara.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <form id="quoteForm" class="qform plank reveal" novalidate>
+        <div class="qrow">
+          <label for="q-name" data-i18n="q_name">Nume</label>
+          <input id="q-name" name="name" type="text" maxlength="120" autocomplete="name" required>
+        </div>
+        <div class="qrow">
+          <label for="q-address" data-i18n="q_address">Adresa evenimentului</label>
+          <input id="q-address" name="address" type="text" maxlength="250" autocomplete="street-address" required>
+        </div>
+        <div class="qrow">
+          <label for="q-contact" data-i18n="q_contact">Telefon sau email</label>
+          <input id="q-contact" name="contact" type="text" maxlength="150" autocomplete="off" required>
+        </div>
+        <div class="qrow">
+          <label for="q-details" data-i18n="q_details">Detalii</label>
+          <textarea id="q-details" name="details" rows="6" maxlength="3000" required data-i18n-ph="q_details_ph" placeholder="Spune-ne ce jocuri te interesează, data și tipul evenimentului, sau cere sugestii și referințe de jocuri."></textarea>
+        </div>
+        <div class="qhp" aria-hidden="true"><label>Website</label><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <p id="qMsg" class="qmsg" role="status" aria-live="polite" hidden></p>
+        <button class="btn btn-primary" id="qBtn" type="submit" data-i18n="q_send">Trimite cererea</button>
+        <p class="qnote" data-i18n="q_note">Livrăm în Timișoara. Nu facem nicio plată prin acest formular.</p>
+      </form>
+      <div id="qDone" class="qdone plank" hidden>
+        <div class="ico">🎉</div><h2 data-i18n="q_ok_t">Mulțumim!</h2><p data-i18n="q_ok_d">Cererea ta a fost trimisă. Te contactăm în cel mai scurt timp.</p>
+        <p style="margin-top:1.2rem"><a class="btn btn-primary" href="games.html" data-i18n="btn_all_games">Toate jocurile</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="grain">
+  <div class="container">
+    <strong>Custom Family Games</strong> · <span data-i18n="footer_tag">Jocuri uriașe din lemn de închiriat</span>
+    <div class="row"><a href="povesti.html" data-i18n="nav_povesti">Povești de la evenimente</a><span>customfamilygames.ro</span><span id="f-contact"></span><span>© <span id="year">2026</span></span></div>
+    <div class="row legal-links"><a href="termeni.html" data-i18n="nav_terms">Termeni și condiții</a><a href="confidentialitate.html" data-i18n="nav_privacy">Politica de confidențialitate</a></div>
+  </div>
+</footer>
+
+<script src="config.js?v=8"></script>
+<script src="script.js?v=8"></script>
+<script src="quote.js?v=8"></script>
+</body>
+</html>

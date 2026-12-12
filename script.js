@@ -48,6 +48,14 @@ var T = {
     contact_title: 'Contact', contact_text: 'Scrie-ne sau sună-ne pentru disponibilitate și ofertă.',
     c_email: 'Email', c_phone: 'Telefon', c_loc: 'Locație', c_fb: 'Facebook', c_ig: 'Instagram',
     c_none: 'Datele de contact vor fi adăugate în curând.',
+    title_oferta: 'Cere o ofertă – Custom Family Games', q_title: 'Cere o ofertă', q_text: 'Completează formularul și îți răspundem cât mai repede cu disponibilitatea și oferta. Livrăm în Timișoara.',
+    q_name: 'Nume', q_address: 'Adresa evenimentului', q_contact: 'Telefon sau email', q_details: 'Detalii',
+    q_details_ph: 'Spune-ne ce jocuri te interesează, data și tipul evenimentului, sau cere sugestii și referințe de jocuri.',
+    q_send: 'Trimite cererea', q_sending: 'Se trimite…', q_note: 'Livrăm în Timișoara. Nu facem nicio plată prin acest formular.',
+    q_ok_t: 'Mulțumim!', q_ok_d: 'Cererea ta a fost trimisă. Te contactăm în cel mai scurt timp.',
+    q_err: 'Nu am putut trimite cererea. Te rugăm să ne scrii la office@customfamilygames.ro sau să ne suni la +40 756 820 738.',
+    q_req: 'Completează câmpurile marcate.', q_bad_contact: 'Scrie un număr de telefon sau o adresă de email validă.',
+    q_interest: 'Mă interesează jocul: ',
     how_eyebrow: 'Cum funcționează', how_title: 'Închiriezi în 4 pași',
     how1_t: 'Ne spui despre eveniment', how1_d: 'Data, locul și tipul evenimentului, plus jocurile care te interesează.',
     how2_t: 'Confirmăm', how2_d: 'Verificăm disponibilitatea și îți trimitem oferta.',
@@ -107,6 +115,14 @@ var T = {
     contact_title: 'Contact', contact_text: 'Write or call us for availability and a quote.',
     c_email: 'Email', c_phone: 'Phone', c_loc: 'Location', c_fb: 'Facebook', c_ig: 'Instagram',
     c_none: 'Contact details will be added soon.',
+    title_oferta: 'Request a quote – Custom Family Games', q_title: 'Request a quote', q_text: 'Fill in the form and we will get back to you quickly with availability and a quote. We deliver in Timișoara.',
+    q_name: 'Name', q_address: 'Event address', q_contact: 'Phone or email', q_details: 'Details',
+    q_details_ph: 'Tell us which games you are interested in, the date and type of event, or ask for suggestions and references.',
+    q_send: 'Send request', q_sending: 'Sending…', q_note: 'We deliver in Timișoara. No payment is made through this form.',
+    q_ok_t: 'Thank you!', q_ok_d: 'Your request has been sent. We will contact you as soon as possible.',
+    q_err: 'We could not send your request. Please write to office@customfamilygames.ro or call +40 756 820 738.',
+    q_req: 'Please fill in the required fields.', q_bad_contact: 'Enter a valid phone number or email address.',
+    q_interest: 'I am interested in the game: ',
     how_eyebrow: 'How it works', how_title: 'Rent in 4 steps',
     how1_t: 'Tell us about your event', how1_d: 'The date, place and type of event, plus the games you are interested in.',
     how2_t: 'We confirm', how2_d: 'We check availability and send you a quote.',
@@ -153,12 +169,18 @@ if (window.GAMES_T) {
       var avk = ar[k].getAttribute('data-i18n-aria');
       if (d[avk] !== undefined) { ar[k].setAttribute('aria-label', d[avk]); ar[k].setAttribute('title', d[avk]); }
     }
+    var phs = document.querySelectorAll('[data-i18n-ph]');
+    for (var p = 0; p < phs.length; p++) {
+      var pk = phs[p].getAttribute('data-i18n-ph');
+      if (d[pk] !== undefined) phs[p].setAttribute('placeholder', d[pk]);
+    }
     document.documentElement.lang = lang;
     document.title = d['title_' + page] || document.title;
     var btn = document.getElementById('langBtn');
     if (btn) btn.textContent = lang === 'ro' ? 'EN' : 'RO';
     store('cfg-lang', lang);
     currentLang = lang;
+    window.cfgT = function (k) { return (T[currentLang] || T.ro)[k]; };
   }
 
   var currentLang = store('cfg-lang') || ((navigator.language || 'ro').toLowerCase().indexOf('ro') === 0 ? 'ro' : (store('cfg-lang') || 'ro'));
@@ -208,11 +230,7 @@ if (window.GAMES_T) {
   var none = document.getElementById('c-none');
   if (none) none.hidden = anyContact;
 
-  /* quote buttons -> mailto when an email is configured */
-  if (CONFIG.email) {
-    var qs = document.querySelectorAll('.quote-btn');
-    for (var q = 0; q < qs.length; q++) qs[q].href = 'mailto:' + CONFIG.email;
-  }
+  /* quote buttons go to the quote form (oferta.html) */
 
   /* footer year */
   var y = document.getElementById('year');

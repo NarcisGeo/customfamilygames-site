@@ -234,3 +234,20 @@ footer .row a{color:#fff2a8}
 .steps li,.specs .sp{border-color:#bfe8c6}
 .photo.about-logo{background:linear-gradient(180deg,#4cc46f,#2fa357)}
 .eyebrow{color:#e06d12}
+
+/* quote form */
+.qform{max-width:680px;margin:0 auto;padding:2rem;border-top-width:8px}
+.qrow{margin-bottom:1.2rem}
+.qrow label{display:block;font-weight:700;margin-bottom:.35rem}
+.qrow input,.qrow textarea{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--oak);border-radius:14px;padding:.75rem 1rem;transition:.15s}
+.qrow input:focus,.qrow textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,138,43,.22)}
+.qrow .err{border-color:#e0402f;background:#fff5f3}
+.qrow textarea{resize:vertical;min-height:140px}
+.qhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.qmsg{margin:0 0 1rem;padding:.7rem 1rem;border-radius:12px;background:#e6f8e8;font-weight:700}
+.qmsg.bad{background:#ffe9e5;color:#9b2a1a}
+.qform .btn{width:100%;font-size:1.1rem;font-family:inherit}
+.qform .btn:disabled{opacity:.7;cursor:wait}
+.qnote{text-align:center;font-size:.9rem;margin-top:1rem;color:var(--muted,#3f6a4f)}
+.qdone{max-width:680px;margin:0 auto;text-align:center;padding:2.5rem 2rem}
+.qdone .ico{font-size:3rem}
