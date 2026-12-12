@@ -39,7 +39,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || !j.ok) throw new Error('fail');
-        form.hidden = true; document.getElementById('qDone').hidden = false;
+        form.hidden = true; document.getElementById('qDone').hidden = false; try { window.dispatchEvent(new Event('cfg-quote-sent')); } catch (e) {}
         window.scrollTo({ top: 0, behavior: 'smooth' });
       })
       .catch(function () { show(t('q_err'), true); btn.disabled = false; btn.textContent = old; });

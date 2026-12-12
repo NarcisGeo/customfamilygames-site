@@ -12,5 +12,6 @@ window.CONFIG = {
   instagram: 'https://www.instagram.com/customfamilygames',
   tiktok: 'https://www.tiktok.com/@customfamilygames',
   deliveryArea: 'Timișoara',   // e.g. 'Timiș și județele vecine'
+  GA_ID: 'G-JDS8YLF1RN',          // Google Analytics 4 Measurement ID, e.g. 'G-XXXXXXXXXX' (empty = analytics off)
   priceFrom: ''       // e.g. '300 lei / zi'
 };
