@@ -64,7 +64,7 @@ var T = {
     del_area: 'Zonă de livrare', price_from: 'Prețuri de la',
     gal_eyebrow: 'Din evenimente', gal_title: 'Momente de la evenimentele noastre',
     spec_players: 'Jucători', spec_age: 'Vârstă', spec_size: 'Dimensiuni', spec_setup: 'Timp de montaj',
-    call_now: 'Sună acum', whatsapp: 'Scrie pe WhatsApp',
+    call_now: 'Sună acum', whatsapp: 'Scrie pe WhatsApp', btn_wa: 'Scrie-ne pe WhatsApp', wa_text: 'Bună! Aș dori o ofertă pentru jocurile din lemn.',
     nav_terms: 'Termeni și condiții', nav_privacy: 'Politica de confidențialitate', legal_updated: 'Ultima actualizare: 12 decembrie 2026',
     termeni_title: 'Termeni și condiții', confidentialitate_title: 'Politica de confidențialitate',
     title_termeni: 'Termeni și condiții – Custom Family Games', title_confidentialitate: 'Politica de confidențialitate – Custom Family Games',
@@ -131,7 +131,7 @@ var T = {
     del_area: 'Delivery area', price_from: 'Prices from',
     gal_eyebrow: 'From our events', gal_title: 'Moments from our events',
     spec_players: 'Players', spec_age: 'Age', spec_size: 'Size', spec_setup: 'Setup time',
-    call_now: 'Call now', whatsapp: 'Message on WhatsApp',
+    call_now: 'Call now', whatsapp: 'Message on WhatsApp', btn_wa: 'Message us on WhatsApp', wa_text: 'Hello! I would like a quote for the wooden games.',
     nav_terms: 'Terms and conditions', nav_privacy: 'Privacy policy', legal_updated: 'Last updated: 12 December 2026',
     termeni_title: 'Terms and conditions', confidentialitate_title: 'Privacy policy',
     title_termeni: 'Terms and conditions – Custom Family Games', title_confidentialitate: 'Privacy policy – Custom Family Games',
@@ -267,6 +267,16 @@ if (window.GAMES_T) {
     if (CONFIG.email) { var fe = document.createElement('a'); fe.href = 'mailto:' + CONFIG.email; fe.textContent = CONFIG.email; if (fc.firstChild) fc.appendChild(document.createTextNode(' · ')); fc.appendChild(fe); }
     fc.hidden = !fc.firstChild;
   }
+
+  /* WhatsApp buttons on the pages (class wa-btn): shown only when configured; message text follows the language */
+  var waBase = CONFIG.whatsapp ? 'https://wa.me/' + CONFIG.whatsapp.replace(/\D+/g, '') : '';
+  function waHref() { return waBase + '?text=' + encodeURIComponent((T[currentLang] || T.ro).wa_text); }
+  var waList = document.querySelectorAll('.wa-btn, .f-wa');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.wa-btn, .f-wa');
+    if (a && waBase) a.href = waHref();
+  }, true);
+  for (var wi = 0; wi < waList.length; wi++) { if (waBase) { waList[wi].href = waHref(); waList[wi].hidden = false; } }
 
   /* floating call / WhatsApp buttons (only when configured) */
   if (CONFIG.phone || CONFIG.whatsapp) {

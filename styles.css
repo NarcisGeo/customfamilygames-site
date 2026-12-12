@@ -254,3 +254,10 @@ footer .row a{color:#fff2a8}
 .qform{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;box-shadow:0 14px 34px rgba(22,66,42,.14)}
 .qform .qrow-full,.qform .qmsg,.qform .btn,.qform .qnote{grid-column:1/-1}
 @media (max-width:640px){.qform{grid-template-columns:1fr;padding:1.4rem}}
+
+/* WhatsApp button */
+.btn-wa{background:#25a244;border-color:#25a244;color:#fff!important;font-family:inherit}
+.btn-wa::before{content:"\1F4AC";margin-right:.5rem}
+.btn-wa:hover{background:#1d8a38;border-color:#1d8a38}
+.btn-wa[hidden]{display:none!important}
+.qwa{grid-column:1/-1;text-align:center;margin:.8rem 0 0}

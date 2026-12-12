@@ -6,7 +6,7 @@
 window.CONFIG = {
   email: 'office@customfamilygames.ro',
   phone: '+40 756 820 738',
-  whatsapp: '',       // digits only, with country code, e.g. '40756820738' (shows a WhatsApp button)
+  whatsapp: '40756820738',       // digits only, with country code, e.g. '40756820738' (shows a WhatsApp button)
   location: 'Timișoara',
   facebook: 'https://www.facebook.com/CustomFamilyGames',
   instagram: 'https://www.instagram.com/customfamilygames',
