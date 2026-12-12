@@ -198,3 +198,6 @@ footer .row a{color:var(--oak-light)}
 .legal a{color:var(--accent-dark)}
 html[lang=en] .legal [data-lang=ro],html:not([lang=en]) .legal [data-lang=en]{display:none}
 footer .legal-links{font-size:.85rem;opacity:.75}
+/* v9: 4-item menu fits on tablets */
+nav a.link{white-space:nowrap}
+@media (min-width:821px) and (max-width:1060px){.logo-text{display:none}nav a.link{padding:.5rem .7rem;font-size:.9rem}}
