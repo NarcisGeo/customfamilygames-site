@@ -266,3 +266,11 @@ footer .row a{color:#fff2a8}
 .btn-wa:hover{background:#1d8a38;border-color:#1d8a38}
 .btn-wa[hidden]{display:none!important}
 .qwa{grid-column:1/-1;text-align:center;margin:.8rem 0 0}
+
+/* ===== SEO additions ===== */
+.faq{margin:0 0 .8rem;padding:1rem 1.3rem}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.faq p{margin-top:.7rem}
+footer .seo-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center;margin-top:.8rem}
+footer .seo-links a{color:inherit}
+.fcard h3{text-align:center}
