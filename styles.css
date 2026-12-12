@@ -201,9 +201,14 @@ footer .legal-links{font-size:.85rem;opacity:.75}
 /* v9: 4-item menu fits on tablets */
 nav a.link{white-space:nowrap}
 @media (min-width:821px) and (max-width:1060px){.logo-text{display:none}nav a.link{padding:.5rem .7rem;font-size:.9rem}}
+/* ===== Romanian diacritics fix: ș ț Ș Ț drawn from a Comic-style font when Comic Sans MS lacks them ===== */
+@font-face{font-family:'CFG Comic';font-weight:400;src:local('Comic Sans MS'),local('ComicSansMS');unicode-range:U+0000-0217,U+021C-FFFF}
+@font-face{font-family:'CFG Comic';font-weight:700;src:local('Comic Sans MS Bold'),local('ComicSansMS-Bold');unicode-range:U+0000-0217,U+021C-FFFF}
+@font-face{font-family:'CFG Comic';font-weight:400;src:url(fonts/comic-ro-regular.woff) format('woff');unicode-range:U+0218-021B}
+@font-face{font-family:'CFG Comic';font-weight:700;src:url(fonts/comic-ro-bold.woff) format('woff');unicode-range:U+0218-021B}
 /* ===== THEME 2-gradina ===== */
 :root{--cream:#f7fff2;--paper:#ffffff;--ink:#16422a;--accent:#ff8a2b;--accent-dark:#e06d12;--oak:#7fd18f;--oak-light:#d9f6d3;--walnut:#1d5a35;--radius:22px;--shadow:0 10px 28px rgba(0,0,0,.14)}
-body,h1,h2,h3,.logo,.btn,nav a.link,.lang,.eyebrow,.plank h3{font-family:'Comic Sans MS','Comic Sans','Comic Neue','Comic Relief',cursive,sans-serif!important}
+body,h1,h2,h3,.logo,.btn,nav a.link,.lang,.eyebrow,.plank h3{font-family:'CFG Comic','Comic Sans MS','Comic Sans','Comic Neue','Comic Relief',cursive,sans-serif!important}
 h1,h2,h3{font-weight:700;letter-spacing:0}
 body{background:#f7fff2;color:#16422a}
 .lead,.plank p,.game .desc{color:#3f6a4f}
