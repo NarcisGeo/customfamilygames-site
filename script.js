@@ -47,7 +47,7 @@ var T = {
     val3_t: 'Ușor de organizat', val3_d: 'Ne spui ce eveniment ai, iar noi te ajutăm să alegi jocurile.',
 
     contact_title: 'Contact', contact_text: 'Scrie-ne sau sună-ne pentru disponibilitate și ofertă.',
-    c_email: 'Email', c_phone: 'Telefon', c_loc: 'Locație', c_fb: 'Facebook', c_ig: 'Instagram',
+    c_email: 'Email', c_phone: 'Telefon', c_loc: 'Locație', c_fb: 'Facebook', c_tt: 'TikTok', c_ig: 'Instagram',
     c_none: 'Datele de contact vor fi adăugate în curând.',
     title_oferta: 'Cere o ofertă – Custom Family Games', q_title: 'Cere o ofertă', q_text: 'Completează formularul și îți răspundem cât mai repede cu disponibilitatea și oferta. Livrăm în Timișoara.',
     q_name: 'Nume', q_address: 'Adresa evenimentului', q_contact: 'Telefon sau email', q_details: 'Detalii',
@@ -213,7 +213,7 @@ if (window.GAMES_T) {
 
   /* contact details */
   var anyContact = false;
-  var map = { email: ['mailto:', 'c-email'], phone: ['tel:', 'c-phone'], location: ['', 'c-loc'], facebook: ['', 'c-fb'], instagram: ['', 'c-ig'] };
+  var map = { email: ['mailto:', 'c-email'], phone: ['tel:', 'c-phone'], location: ['', 'c-loc'], facebook: ['', 'c-fb'], instagram: ['', 'c-ig'], tiktok: ['', 'c-tt'] };
   Object.keys(map).forEach(function (k) {
     var val = CONFIG[k];
     var li = document.getElementById(map[k][1]);
