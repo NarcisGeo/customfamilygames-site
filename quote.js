@@ -7,10 +7,11 @@
 
   /* pre-fill the details when coming from a game ("Cere o ofertă" on a game) */
   try {
-    var joc = new URLSearchParams(location.search).get('joc');
+    var qs = new URLSearchParams(location.search), joc = qs.get('joc');
+    if (qs.get('promo') === 'rezerva2027') document.getElementById('q-details').value = t('q_promo');
     if (joc) {
       var ta = document.getElementById('q-details');
-      ta.value = t('q_interest') + joc + '\n';
+      ta.value += t('q_interest') + joc + '\n';
     }
   } catch (e) {}
 

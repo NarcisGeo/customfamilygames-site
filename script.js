@@ -49,6 +49,7 @@ var T = {
     contact_title: 'Contact', contact_text: 'Scrie-ne sau sună-ne pentru disponibilitate și ofertă.',
     c_email: 'Email', c_phone: 'Telefon', c_loc: 'Locație', c_fb: 'Facebook', c_tt: 'TikTok', c_ig: 'Instagram',
     c_none: 'Datele de contact vor fi adăugate în curând.',
+    promo_btn: 'Rezervă acum', promo_bonus_t: 'Rezervă din timp și primești un joc gratuit!', promo_bonus_d: 'Închiriezi minim 3 jocuri pentru un eveniment din mai–septembrie 2027 și îți aducem încă unul cadou. Valabil pentru rezervările făcute până pe 31 ianuarie 2027.', q_promo: 'Promoție: Rezervă din timp 2027\n',
     title_oferta: 'Cere o ofertă – Custom Family Games', q_title: 'Cere o ofertă', q_text: 'Completează formularul și îți răspundem cât mai repede cu disponibilitatea și oferta. Livrăm în Timișoara.',
     q_name: 'Nume', q_address: 'Adresa evenimentului', q_contact: 'Telefon sau email', q_details: 'Detalii',
     q_details_ph: 'Spune-ne ce jocuri te interesează, data și tipul evenimentului, sau cere sugestii și referințe de jocuri.',
@@ -118,6 +119,7 @@ var T = {
     contact_title: 'Contact', contact_text: 'Write or call us for availability and a quote.',
     c_email: 'Email', c_phone: 'Phone', c_loc: 'Location', c_fb: 'Facebook', c_ig: 'Instagram',
     c_none: 'Contact details will be added soon.',
+    promo_btn: 'Book now', promo_bonus_t: 'Book early and get a free game!', promo_bonus_d: 'Rent at least 3 games for an event from May to September 2027 and we bring one more as a gift. Valid for bookings made by 31 January 2027.', q_promo: 'Offer: Book early 2027\n',
     title_oferta: 'Request a quote – Custom Family Games', q_title: 'Request a quote', q_text: 'Fill in the form and we will get back to you quickly with availability and a quote. We deliver in Timișoara.',
     q_name: 'Name', q_address: 'Event address', q_contact: 'Phone or email', q_details: 'Details',
     q_details_ph: 'Tell us which games you are interested in, the date and type of event, or ask for suggestions and references.',
@@ -358,4 +360,18 @@ if (window.GAMES_T) {
   } else {
     items.forEach(function (el) { el.classList.add('in'); });
   }
+})();
+
+/* Banner „Rezervă din timp 2027” (CONFIG.promo2027 = true / false) */
+(function () {
+  var sec = document.getElementById('promo2027');
+  var C = window.CONFIG || {};
+  if (!sec || !C.promo2027 || new Date() > new Date('2027-02-01T00:00:00+02:00')) return;
+  var t = function (k) { return (window.cfgT && window.cfgT(k)) || ''; };
+  function fill() {
+    document.getElementById('promoTitle').textContent = t('promo_bonus_t');
+    document.getElementById('promoText').textContent = t('promo_bonus_d');
+  }
+  fill(); sec.hidden = false;
+  var lb = document.getElementById('langBtn'); if (lb) lb.addEventListener('click', function () { setTimeout(fill, 0); });
 })();

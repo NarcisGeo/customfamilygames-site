@@ -13,5 +13,6 @@ window.CONFIG = {
   tiktok: 'https://www.tiktok.com/@customfamilygames',
   deliveryArea: 'Timișoara',   // e.g. 'Timiș și județele vecine'
   GA_ID: 'G-4XW7GLLG8G',          // Google Analytics 4 Measurement ID, e.g. 'G-XXXXXXXXXX' (empty = analytics off)
+  promo2027: true,     // banner „Rezervă din timp 2027” (joc gratuit la min. 3 jocuri, mai–sept.). false = ascuns. Dispare singur după 31 ian. 2027.
   priceFrom: ''       // e.g. '300 lei / zi'
 };
