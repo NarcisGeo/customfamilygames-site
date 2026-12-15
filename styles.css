@@ -244,8 +244,8 @@ footer .row a{color:#fff2a8}
 .qform{max-width:680px;margin:0 auto;padding:2rem;border-top-width:8px}
 .qrow{margin-bottom:1.2rem}
 .qrow label{display:block;font-weight:700;margin-bottom:.35rem}
-.qrow input,.qrow textarea{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--oak);border-radius:14px;padding:.75rem 1rem;transition:.15s}
-.qrow input:focus,.qrow textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,138,43,.22)}
+.qrow input,.qrow textarea,.qrow select{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--oak);border-radius:14px;padding:.75rem 1rem;transition:.15s}
+.qrow input:focus,.qrow textarea:focus,.qrow select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,138,43,.22)}
 .qrow .err{border-color:#e0402f;background:#fff5f3}
 .qrow textarea{resize:vertical;min-height:140px}
 .qhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -288,3 +288,11 @@ footer .seo-links a{color:inherit}
 .promo-txt h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .3rem;color:#16422a}
 .promo-txt p{margin:0;font-size:1.05rem}
 @media (max-width:640px){.promo-in{text-align:center}.promo-txt{flex-basis:100%}}
+
+/* formular: „De unde ai aflat de noi?” */
+.qopt{font-weight:400;color:var(--muted,#3f6a4f)}
+.qrow select{appearance:auto;cursor:pointer}
+
+/* Termeni: datele firmei */
+.legal .firm{list-style:none;padding:1rem 1.3rem;background:var(--paper);border:1px solid #e2cfae;border-left:5px solid var(--oak);border-radius:var(--radius);margin:.6rem 0 1.4rem}
+.legal .firm li{margin:.25rem 0}

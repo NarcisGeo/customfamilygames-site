@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=19">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="oferta">
@@ -69,6 +69,19 @@
           <label for="q-details" data-i18n="q_details">Detalii</label>
           <textarea id="q-details" name="details" rows="6" maxlength="3000" required data-i18n-ph="q_details_ph" placeholder="Spune-ne ce jocuri te interesează, data și tipul evenimentului, sau cere sugestii și referințe de jocuri."></textarea>
         </div>
+        <div class="qrow qrow-full">
+          <label for="q-source"><span data-i18n="q_source">De unde ai aflat de noi?</span> <small class="qopt" data-i18n="q_optional">(opțional)</small></label>
+          <select id="q-source" name="source">
+            <option value="" data-i18n="q_src_0">Alege…</option>
+            <option value="facebook">Facebook</option>
+            <option value="instagram">Instagram</option>
+            <option value="tiktok">TikTok</option>
+            <option value="google" data-i18n="q_src_google">Căutare pe Google</option>
+            <option value="recomandare" data-i18n="q_src_rec">Recomandare de la cineva</option>
+            <option value="eveniment" data-i18n="q_src_event">Am văzut jocurile la un eveniment</option>
+            <option value="altceva" data-i18n="q_src_other">Altceva</option>
+          </select>
+        </div>
         <div class="qhp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website</label><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <p id="qMsg" class="qmsg" role="status" aria-live="polite" hidden></p>
         <button class="btn btn-primary" id="qBtn" type="submit" data-i18n="q_send">Trimite cererea</button>
@@ -93,9 +106,9 @@
   </div>
 </footer>
 
-<script src="config.js?v=18"></script>
-<script src="script.js?v=18"></script>
-<script src="analytics.js?v=18"></script>
-<script src="quote.js?v=18"></script>
+<script src="config.js?v=19"></script>
+<script src="script.js?v=19"></script>
+<script src="analytics.js?v=19"></script>
+<script src="quote.js?v=19"></script>
 </body>
 </html>

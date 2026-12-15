@@ -65,5 +65,5 @@
     else if (/facebook\.com|instagram\.com|tiktok\.com/.test(h)) ev('social_click', { network: (h.match(/facebook|instagram|tiktok/) || [''])[0] });
     else if (/^inchiriere-/.test(h)) ev('view_game', { game: h.replace(/^inchiriere-|\.html.*$/g, '') });
   }, true);
-  window.addEventListener('cfg-quote-sent', function () { ev('generate_lead', { form: 'quote' }); });
+  window.addEventListener('cfg-quote-sent', function (e) { ev('generate_lead', { form: 'quote', lead_source: (e && e.detail && e.detail.source) || 'nespecificat' }); });
 })();

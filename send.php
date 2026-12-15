@@ -23,6 +23,8 @@ $name    = oneline(clean($_POST['name'] ?? '', 120));
 $address = oneline(clean($_POST['address'] ?? '', 250));
 $contact = oneline(clean($_POST['contact'] ?? '', 150));
 $details = clean($_POST['details'] ?? '', 3000);
+$sources = ['facebook' => 'Facebook', 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'google' => 'Căutare pe Google', 'recomandare' => 'Recomandare', 'eveniment' => 'A văzut jocurile la un eveniment', 'altceva' => 'Altceva'];
+$source  = $sources[$_POST['source'] ?? ''] ?? 'nespecificat';
 $lang    = (($_POST['lang'] ?? 'ro') === 'en') ? 'en' : 'ro';
 
 if ($name === '' || $address === '' || $contact === '' || $details === '') out(false, 422);
@@ -41,6 +43,7 @@ $body  = "Cerere nouă de ofertă de pe customfamilygames.ro\n\n";
 $body .= "Nume: $name\n";
 $body .= "Adresa evenimentului: $address\n";
 $body .= "Telefon / email: $contact\n";
+$body .= "De unde a aflat de noi: $source\n";
 $body .= "Limba site: $lang\n\n";
 $body .= "Detalii:\n$details\n";
 
