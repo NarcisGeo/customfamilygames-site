@@ -5,6 +5,9 @@
   var msg = document.getElementById('qMsg'), btn = document.getElementById('qBtn');
   var t = function (k) { return (window.cfgT && window.cfgT(k)) || ''; };
 
+  /* event date: no dates in the past */
+  try { var dt = document.getElementById('q-date'); if (dt) { var d = new Date(); dt.min = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); } } catch (e) {}
+
   /* pre-fill the details when coming from a game ("Cere o ofertă" on a game) */
   try {
     var qs = new URLSearchParams(location.search), joc = qs.get('joc');
