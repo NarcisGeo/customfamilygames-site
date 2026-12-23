@@ -26,7 +26,7 @@ $details = clean($_POST['details'] ?? '', 3000);
 $sources = ['facebook' => 'Facebook', 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'google' => 'Căutare pe Google', 'recomandare' => 'Recomandare', 'eveniment' => 'A văzut jocurile la un eveniment', 'altceva' => 'Altceva'];
 $source  = $sources[$_POST['source'] ?? ''] ?? 'nespecificat';
 $evdate  = clean($_POST['event_date'] ?? '', 10);
-$evdate  = preg_match('/^\d{4}-\d{2}-\d{2}$/', $evdate) ? date('d.m.Y', strtotime($evdate)) : 'nespecificată';
+$evdate  = (preg_match('#^(\d{2})/(\d{2})/(\d{4})$#', $evdate, $dm) && checkdate((int)$dm[2], (int)$dm[1], (int)$dm[3])) ? $evdate : 'nespecificată';
 $guests  = (int)($_POST['guests'] ?? 0);
 $guests  = ($guests > 0 && $guests <= 5000) ? (string)$guests : 'nespecificat';
 $lang    = (($_POST['lang'] ?? 'ro') === 'en') ? 'en' : 'ro';

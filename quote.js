@@ -5,8 +5,19 @@
   var msg = document.getElementById('qMsg'), btn = document.getElementById('qBtn');
   var t = function (k) { return (window.cfgT && window.cfgT(k)) || ''; };
 
-  /* event date: no dates in the past */
-  try { var dt = document.getElementById('q-date'); if (dt) { var d = new Date(); dt.min = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); } } catch (e) {}
+  /* event date typed as zz/ll/aaaa (same on every device): slashes added while typing */
+  var dt = document.getElementById('q-date');
+  if (dt) dt.addEventListener('input', function () {
+    var d = dt.value.replace(/\D/g, '').slice(0, 8), o = d.slice(0, 2);
+    if (d.length > 2) o += '/' + d.slice(2, 4);
+    if (d.length > 4) o += '/' + d.slice(4);
+    dt.value = o;
+  });
+  function validDate(v) {
+    var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v); if (!m) return false;
+    var x = new Date(+m[3], +m[2] - 1, +m[1]), today = new Date(); today.setHours(0, 0, 0, 0);
+    return x.getDate() === +m[1] && x.getMonth() === +m[2] - 1 && x >= today;
+  }
 
   /* pre-fill the details when coming from a game ("Cere o ofertă" on a game) */
   try {
@@ -35,6 +46,8 @@
     });
     if (!ok) { show(t('q_req'), true); return; }
     if (!validContact(f.contact.value)) { f.contact.classList.add('err'); show(t('q_bad_contact'), true); return; }
+    if (dt && dt.value.trim() && !validDate(dt.value.trim())) { dt.classList.add('err'); show(t('q_bad_date'), true); return; }
+    if (dt) dt.classList.remove('err');
     show('');
     btn.disabled = true; var old = btn.textContent; btn.textContent = t('q_sending');
     var body = new URLSearchParams(new FormData(form));
